@@ -1,23 +1,25 @@
 # Company Policy Q&A Assistant
 
-A Retrieval-Augmented Generation (RAG) application that answers employee questions using company policy documents.
+A Retrieval-Augmented Generation (RAG) application that answers employee questions using supplied company policy documents.
 
-The assistant retrieves relevant policy sections, generates plain-language answers using Google's Gemini model, and provides citations containing the source document, section number, and exact supporting quotation.
+The application retrieves relevant policy sections, generates plain-language answers using Google's Gemini model, and provides citations containing the source document, section number, and supporting quotation.
 
-The system is designed to:
-- Answer questions using only the supplied company policies.
-- Provide source citations for supported answers.
-- Refuse questions when the policies do not contain the requested information.
-- Validate citations against the original policy documents.
-- Expose a REST API through FastAPI.
+## Features
+
+- Answers questions using only the supplied company policies.
+- Retrieves relevant policy sections using semantic search.
+- Provides citations with document IDs, section numbers, and source quotations.
+- Refuses questions when the documents do not contain the requested information.
+- Validates citations against original policy text.
+- Exposes a REST API through FastAPI.
 
 ## 1. Technology Stack
 
 | Component | Technology |
 |---|---|
-| Programming language | Python |
+| Language | Python |
 | API framework | FastAPI |
-| AI text generation | Google Gemini |
+| Text generation | Google Gemini |
 | Generation model | gemini-3.5-flash-lite |
 | Embedding model | gemini-embedding-001 |
 | Numerical computation | NumPy |
@@ -36,6 +38,7 @@ company-policy-assistant/
 │   ├── embeddings.py
 │   ├── retrieval.py
 │   ├── generator.py
+│   ├── citations.py
 │   └── schemas.py
 ├── documents/
 │   ├── 01_annual_leave_policy.md

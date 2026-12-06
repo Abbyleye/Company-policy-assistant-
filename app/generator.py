@@ -5,6 +5,7 @@ import re
 
 from dotenv import load_dotenv
 from google import genai
+from app.citations import canonicalize_quote
 
 load_dotenv()
 
@@ -186,16 +187,17 @@ Return the required JSON structure.
 
         source_text = matching_chunks[0]["text"]
 
-        # Compare whitespace-normalised quotations.
-        normalise = lambda value: re.sub(
-            r"\s+", " ", value
-        ).strip()
-
-        if normalise(quote) not in normalise(source_text):
-            raise RuntimeError(
-                "Gemini returned a quotation that does not "
-                "match the original policy text."
+        try:
+            citation["quote"] = canonicalize_quote(
+                source_text,
+                quote
             )
+        except ValueError as exc:
+            raise RuntimeError(
+                "Gemini returned a quotation that does not match "
+                "the original policy text."
+            ) from exc
+
 
     return {
         "answered": True,

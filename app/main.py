@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from app.ingestion import load_documents
 from app.retrieval import build_search_index, retrieve_chunks
 from app.generator import generate_answer
+from app.citations import canonicalize_quote
 from app.schemas import AskRequest, AskResponse
 
 
@@ -124,16 +125,16 @@ def ask_question(request: AskRequest):
 
             source_text = matching_sections[0]["text"]
 
-            import re
-
-            normalize = lambda value: re.sub(
-                r"\s+", " ", value
-            ).strip()
-
-            if normalize(citation["quote"]) not in normalize(source_text):
+            try:
+                citation["quote"] = canonicalize_quote(
+                    source_text,
+                    citation["quote"]
+                )
+            except ValueError as exc:
                 raise RuntimeError(
                     "Citation quotation does not match the original policy."
-                )
+                ) from exc
+
 
         # Step 4: Return the exact assessment response structure.
         return {
